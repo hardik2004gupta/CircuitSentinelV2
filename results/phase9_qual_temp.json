@@ -1,0 +1,69 @@
+{
+  "quality": {
+    "experiment": "E8_quality_gate_overhead",
+    "warmup_n": 5,
+    "measure_n": 30,
+    "source": "synthetic_frames_480x640",
+    "results": {
+      "normal": {
+        "latency_ms": {
+          "mean": 1.251,
+          "p95": 1.729,
+          "max": 2.321
+        },
+        "is_acceptable": true,
+        "flags": [],
+        "brightness": 129.5,
+        "blur_score": 1752.4
+      },
+      "dark": {
+        "latency_ms": {
+          "mean": 0.813,
+          "p95": 0.898,
+          "max": 0.937
+        },
+        "is_acceptable": false,
+        "flags": [
+          "TOO_DARK"
+        ],
+        "brightness": 9.5,
+        "blur_score": 71.4
+      },
+      "uniform": {
+        "latency_ms": {
+          "mean": 0.827,
+          "p95": 1.05,
+          "max": 1.2
+        },
+        "is_acceptable": false,
+        "flags": [
+          "BLURRY"
+        ],
+        "brightness": 128.0,
+        "blur_score": 0.0
+      }
+    },
+    "note": "Quality assessment runs on a 320px thumbnail internally."
+  },
+  "temporal": {
+    "experiment": "E6_temporal_consistency",
+    "warmup_n": 5,
+    "measure_n": 50,
+    "latency_ms": {
+      "no_detections": {
+        "mean": 0.2379,
+        "p95": 0.3241
+      },
+      "with_detections": {
+        "mean": 0.2432,
+        "p95": 0.3281
+      }
+    },
+    "behavioral_verification": {
+      "single_observation_not_confirmed": true,
+      "two_observations_confirmed": true,
+      "reset_clears_history_unconfirmed": true
+    },
+    "note": "Behavioral tests pass confirming 2-of-3 temporal confirmation logic."
+  }
+}

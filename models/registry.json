@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "preferred_deployment": "pcb_yolov8n_openvino_416",
+  "models": [
+    {
+      "id": "pcb_yolov8n_pytorch",
+      "name": "PCB YOLOv8n (PyTorch)",
+      "architecture": "YOLOv8n",
+      "task": "detect",
+      "domain": "PCB bare-board surface defects",
+      "source": "CircuitSentinel prior project — models/best.pt",
+      "parameters": 3012018,
+      "runtime": "pytorch",
+      "input_size": 640,
+      "precision": "FP32",
+      "file": "models/best.pt",
+      "file_hash_sha256": "4cd8dba8c49c24d3661b7b2ffde0ea30c050a79a7be42a29da4284bc4cf5952a",
+      "class_map": {
+        "0": "Open Circuit",
+        "1": "Short Circuit",
+        "2": "Mouse Bite",
+        "3": "Spur",
+        "4": "Spurious Copper",
+        "5": "Missing Hole"
+      },
+      "benchmark": {
+        "measured_date": "2026-11-27",
+        "warmup_n": 20,
+        "measure_n": 50,
+        "model_latency_ms": {"mean": 86.5, "p95": 132.7},
+        "throughput_fps": 11.6,
+        "system_cpu_pct_mean": 95.2,
+        "notes": "Profile A. High CPU — not suitable for concurrent workloads."
+      }
+    },
+    {
+      "id": "pcb_yolov8n_openvino_416",
+      "name": "PCB YOLOv8n (OpenVINO FP32, 416px)",
+      "architecture": "YOLOv8n",
+      "task": "detect",
+      "domain": "PCB bare-board surface defects",
+      "source": "Exported from pcb_yolov8n_pytorch via ultralytics export format=openvino",
+      "parameters": 3012018,
+      "runtime": "openvino",
+      "input_size": 416,
+      "precision": "FP32",
+      "batch": 1,
+      "dynamic": false,
+      "export_imgsz": 416,
+      "file_dir": "models/best_openvino_model",
+      "xml_file": "models/best_openvino_model/best.xml",
+      "xml_hash_sha256": "231367901cc0cac63297b861eeaaee7b0386b4787eefa2098995879410ec5f79",
+      "source_pt_hash_sha256": "4cd8dba8c49c24d3661b7b2ffde0ea30c050a79a7be42a29da4284bc4cf5952a",
+      "class_map": {
+        "0": "Open Circuit",
+        "1": "Short Circuit",
+        "2": "Mouse Bite",
+        "3": "Spur",
+        "4": "Spurious Copper",
+        "5": "Missing Hole"
+      },
+      "benchmark": {
+        "measured_date": "2026-11-27",
+        "warmup_n": 20,
+        "measure_n": 50,
+        "model_latency_ms": {"mean": 40.5, "p95": 80.1},
+        "throughput_fps": 24.7,
+        "system_cpu_pct_mean": 84.7,
+        "notes": "Profile B. Provisional deployment choice: best accuracy/speed balance for PCB-scale features."
+      }
+    },
+    {
+      "id": "pcb_yolov8n_openvino_320",
+      "name": "PCB YOLOv8n (OpenVINO FP32, 320px)",
+      "architecture": "YOLOv8n",
+      "task": "detect",
+      "domain": "PCB bare-board surface defects",
+      "source": "Exported from pcb_yolov8n_pytorch via ultralytics export format=openvino",
+      "parameters": 3012018,
+      "runtime": "openvino",
+      "input_size": 320,
+      "precision": "FP32",
+      "batch": 1,
+      "dynamic": false,
+      "file_dir": "models/best_openvino_model",
+      "xml_hash_sha256": "231367901cc0cac63297b861eeaaee7b0386b4787eefa2098995879410ec5f79",
+      "class_map": {
+        "0": "Open Circuit",
+        "1": "Short Circuit",
+        "2": "Mouse Bite",
+        "3": "Spur",
+        "4": "Spurious Copper",
+        "5": "Missing Hole"
+      },
+      "benchmark": {
+        "measured_date": "2026-11-27",
+        "warmup_n": 20,
+        "measure_n": 50,
+        "model_latency_ms": {"mean": 41.9, "p95": 61.4},
+        "throughput_fps": 23.9,
+        "system_cpu_pct_mean": 82.0,
+        "notes": "Profile C. CPU headroom variant — slightly lower latency but smaller input may miss fine defects."
+      }
+    },
+    {
+      "id": "pcb_yolov8n_openvino_640",
+      "name": "PCB YOLOv8n (OpenVINO FP32, 640px)",
+      "architecture": "YOLOv8n",
+      "task": "detect",
+      "domain": "PCB bare-board surface defects",
+      "source": "Exported from pcb_yolov8n_pytorch via ultralytics export format=openvino",
+      "parameters": 3012018,
+      "runtime": "openvino",
+      "input_size": 640,
+      "precision": "FP32",
+      "batch": 1,
+      "dynamic": false,
+      "file_dir": "models/best_openvino_model",
+      "xml_hash_sha256": "231367901cc0cac63297b861eeaaee7b0386b4787eefa2098995879410ec5f79",
+      "class_map": {
+        "0": "Open Circuit",
+        "1": "Short Circuit",
+        "2": "Mouse Bite",
+        "3": "Spur",
+        "4": "Spurious Copper",
+        "5": "Missing Hole"
+      },
+      "benchmark": {
+        "measured_date": "2026-11-27",
+        "warmup_n": 20,
+        "measure_n": 50,
+        "model_latency_ms": {"mean": 34.6, "p95": 61.6},
+        "throughput_fps": 28.9,
+        "system_cpu_pct_mean": 77.5,
+        "notes": "Profile D. Best raw throughput at native resolution — unexpectedly fast; warrants further investigation."
+      }
+    }
+  ]
+}

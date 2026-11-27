@@ -1,0 +1,309 @@
+{
+  "test": "30min_live_endurance",
+  "started_utc": "2026-11-27T07:47:04.392528Z",
+  "duration_s": 1800,
+  "samples": 30,
+  "errors": 0,
+  "samples_data": [
+    {
+      "elapsed_min": 0.0,
+      "sys_cpu_pct": 64.5,
+      "rss_mb": 571.5,
+      "inference_fps": 3.0,
+      "last_latency_ms": 79.6,
+      "verdict": "RECAPTURE_REQUIRED",
+      "frame_id": 3756,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 1.0,
+      "sys_cpu_pct": 53.6,
+      "rss_mb": 565.9,
+      "inference_fps": 3.45,
+      "last_latency_ms": 35.0,
+      "verdict": "DEFECT_FOUND",
+      "frame_id": 5553,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 2.0,
+      "sys_cpu_pct": 37.2,
+      "rss_mb": 567.1,
+      "inference_fps": 3.04,
+      "last_latency_ms": 35.5,
+      "verdict": "DEFECT_FOUND",
+      "frame_id": 7341,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 3.0,
+      "sys_cpu_pct": 57.7,
+      "rss_mb": 567.7,
+      "inference_fps": 2.95,
+      "last_latency_ms": 71.1,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 9043,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 4.0,
+      "sys_cpu_pct": 34.0,
+      "rss_mb": 561.5,
+      "inference_fps": 2.99,
+      "last_latency_ms": 34.8,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 10936,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 5.0,
+      "sys_cpu_pct": 25.5,
+      "rss_mb": 573.0,
+      "inference_fps": 4.01,
+      "last_latency_ms": 18.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 12737,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 6.0,
+      "sys_cpu_pct": 25.5,
+      "rss_mb": 566.8,
+      "inference_fps": 3.0,
+      "last_latency_ms": 37.1,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 14543,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 7.0,
+      "sys_cpu_pct": 67.1,
+      "rss_mb": 572.8,
+      "inference_fps": 3.0,
+      "last_latency_ms": 157.5,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 15163,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 8.0,
+      "sys_cpu_pct": 34.3,
+      "rss_mb": 566.3,
+      "inference_fps": 3.0,
+      "last_latency_ms": 55.9,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 18138,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 9.0,
+      "sys_cpu_pct": 44.8,
+      "rss_mb": 566.3,
+      "inference_fps": 3.01,
+      "last_latency_ms": 41.6,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 19935,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 10.0,
+      "sys_cpu_pct": 45.2,
+      "rss_mb": 572.6,
+      "inference_fps": 3.0,
+      "last_latency_ms": 64.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 20015,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 11.0,
+      "sys_cpu_pct": 67.0,
+      "rss_mb": 567.3,
+      "inference_fps": 3.0,
+      "last_latency_ms": 33.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 22358,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 12.0,
+      "sys_cpu_pct": 42.7,
+      "rss_mb": 561.1,
+      "inference_fps": 3.0,
+      "last_latency_ms": 33.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 22358,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 13.0,
+      "sys_cpu_pct": 40.4,
+      "rss_mb": 567.4,
+      "inference_fps": 3.0,
+      "last_latency_ms": 33.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 22358,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 14.0,
+      "sys_cpu_pct": 0.0,
+      "rss_mb": 0.0,
+      "inference_fps": 0.0,
+      "last_latency_ms": 0.0,
+      "verdict": "UNAVAILABLE",
+      "frame_id": -1,
+      "camera_state": "NOT_CONNECTED"
+    },
+    {
+      "elapsed_min": 15.0,
+      "sys_cpu_pct": 92.1,
+      "rss_mb": 559.3,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 16.0,
+      "sys_cpu_pct": 52.6,
+      "rss_mb": 566.0,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 17.0,
+      "sys_cpu_pct": 31.6,
+      "rss_mb": 560.0,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 18.0,
+      "sys_cpu_pct": 25.8,
+      "rss_mb": 553.8,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 19.0,
+      "sys_cpu_pct": 78.9,
+      "rss_mb": 565.9,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 20.0,
+      "sys_cpu_pct": 97.5,
+      "rss_mb": 348.3,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 21.0,
+      "sys_cpu_pct": 44.0,
+      "rss_mb": 275.1,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 22.0,
+      "sys_cpu_pct": 55.4,
+      "rss_mb": 275.3,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 23.0,
+      "sys_cpu_pct": 51.3,
+      "rss_mb": 241.8,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 24.0,
+      "sys_cpu_pct": 46.1,
+      "rss_mb": 199.7,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 25.0,
+      "sys_cpu_pct": 65.2,
+      "rss_mb": 179.5,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 26.0,
+      "sys_cpu_pct": 52.4,
+      "rss_mb": 148.6,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 27.0,
+      "sys_cpu_pct": 46.0,
+      "rss_mb": 143.6,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 28.0,
+      "sys_cpu_pct": 48.2,
+      "rss_mb": 184.3,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "NO_DEFECT_OBSERVED",
+      "frame_id": 469,
+      "camera_state": "STREAMING"
+    },
+    {
+      "elapsed_min": 29.0,
+      "sys_cpu_pct": 38.2,
+      "rss_mb": 197.3,
+      "inference_fps": 3.68,
+      "last_latency_ms": 232.2,
+      "verdict": "RECAPTURE_REQUIRED",
+      "frame_id": 26257,
+      "camera_state": "STREAMING"
+    }
+  ]
+}

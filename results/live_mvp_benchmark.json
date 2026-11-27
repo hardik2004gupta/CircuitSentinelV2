@@ -1,0 +1,66 @@
+{
+  "schema": "phase2_live_mvp_benchmark",
+  "measured_date": "2026-11-27",
+  "hardware": "Lenovo IdeaPad 5 15ITL05 / i5-1135G7 / 16 GB / Windows 11",
+  "model": "PCB YOLOv8n OpenVINO FP32 @ 416px",
+  "camera_source": "Laptop integrated webcam (device index 0)",
+  "note_on_capture_fps_reported": "mean_cap_fps_reported includes ~16s webcam init (MSMF/DirectShow backend); once STREAMING capture was ~9-10 FPS. Inference FPS mean is diluted similarly. Steady-state figures are in the per_profile rows.",
+
+  "profiles": [
+    {
+      "profile_id": "3fps",
+      "target_inference_fps": 3,
+      "duration_seconds": 30,
+      "headless": true,
+      "steady_state": {
+        "capture_fps": 9.9,
+        "inference_fps": 3.0,
+        "sys_cpu_min_pct": 24,
+        "sys_cpu_max_pct": 39,
+        "app_cpu_pct": 5.0,
+        "ram_mb": 625,
+        "inference_latency_min_ms": 21,
+        "inference_latency_max_ms": 43,
+        "inference_latency_mean_ms": 32
+      },
+      "session_totals": {
+        "total_inferred": 37,
+        "total_skipped": 0
+      },
+      "within_50pct_cpu_budget": true,
+      "verdict": "PASS — comfortable headroom for concurrent application processes"
+    },
+    {
+      "profile_id": "5fps",
+      "target_inference_fps": 5,
+      "duration_seconds": 25,
+      "headless": true,
+      "steady_state": {
+        "capture_fps": 9.9,
+        "inference_fps": 5.0,
+        "sys_cpu_min_pct": 26,
+        "sys_cpu_max_pct": 37,
+        "app_cpu_pct": 7.0,
+        "ram_mb": 630,
+        "inference_latency_min_ms": 31,
+        "inference_latency_max_ms": 43,
+        "inference_latency_mean_ms": 36
+      },
+      "session_totals": {
+        "total_inferred": 40,
+        "total_skipped": 0
+      },
+      "within_50pct_cpu_budget": true,
+      "verdict": "PASS — also within budget; usable as a manual override"
+    }
+  ],
+
+  "known_limitations": [
+    "Camera source was laptop webcam, NOT smartphone MJPEG stream — smartphone test pending physical verification",
+    "Detections are on room/desk footage, not PCB — model returns non-zero detections due to low 0.05 conf threshold on arbitrary imagery",
+    "Webcam (DirectShow/MSMF) requires ~16s to open on this system — not representative of smartphone MJPEG stream latency",
+    "CPU measurements are headless (no preview window) — adding OpenCV imshow display adds marginal overhead (expected <5%)",
+    "6 FPS test not run — 5 FPS is already within budget; 6 FPS available as INITIAL_DETECTION_FPS config default for Phase 3",
+    "Adaptive CPU controller not implemented in Phase 2 — fixed-rate pacing only"
+  ]
+}

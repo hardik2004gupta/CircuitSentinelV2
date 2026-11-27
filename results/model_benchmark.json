@@ -1,0 +1,130 @@
+[
+  {
+    "profile_id": "A",
+    "runtime": "pytorch",
+    "input_size": 640,
+    "warmup_n": 5,
+    "measure_n": 20,
+    "load_ms": 3517.1,
+    "model_latency_ms": {
+      "mean": 86.5,
+      "median": 84.1,
+      "p95": 132.7,
+      "max": 171.0
+    },
+    "total_latency_ms": {
+      "mean": 86.6,
+      "p95": 132.7
+    },
+    "throughput_fps": 11.6,
+    "system_cpu_pct": {
+      "mean": 95.2,
+      "max": 100.0
+    },
+    "app_cpu_pct_normalized": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rss_mb": {
+      "mean": 411.0,
+      "max": 417.0
+    },
+    "provisional_deployment": false
+  },
+  {
+    "profile_id": "B",
+    "runtime": "openvino",
+    "input_size": 416,
+    "warmup_n": 5,
+    "measure_n": 20,
+    "load_ms": 1632.5,
+    "model_latency_ms": {
+      "mean": 40.5,
+      "median": 39.0,
+      "p95": 80.1,
+      "max": 80.7
+    },
+    "total_latency_ms": {
+      "mean": 40.6,
+      "p95": 80.2
+    },
+    "throughput_fps": 24.7,
+    "system_cpu_pct": {
+      "mean": 84.7,
+      "max": 100.0
+    },
+    "app_cpu_pct_normalized": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rss_mb": {
+      "mean": 519.0,
+      "max": 519.0
+    },
+    "provisional_deployment": true
+  },
+  {
+    "profile_id": "C",
+    "runtime": "openvino",
+    "input_size": 320,
+    "warmup_n": 5,
+    "measure_n": 20,
+    "load_ms": 688.4,
+    "model_latency_ms": {
+      "mean": 41.9,
+      "median": 44.7,
+      "p95": 61.4,
+      "max": 64.3
+    },
+    "total_latency_ms": {
+      "mean": 41.9,
+      "p95": 61.4
+    },
+    "throughput_fps": 23.9,
+    "system_cpu_pct": {
+      "mean": 82.0,
+      "max": 94.4
+    },
+    "app_cpu_pct_normalized": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rss_mb": {
+      "mean": 516.0,
+      "max": 516.0
+    },
+    "provisional_deployment": false
+  },
+  {
+    "profile_id": "D",
+    "runtime": "openvino",
+    "input_size": 640,
+    "warmup_n": 5,
+    "measure_n": 20,
+    "load_ms": 659.6,
+    "model_latency_ms": {
+      "mean": 34.6,
+      "median": 34.4,
+      "p95": 61.6,
+      "max": 62.3
+    },
+    "total_latency_ms": {
+      "mean": 34.6,
+      "p95": 61.6
+    },
+    "throughput_fps": 28.9,
+    "system_cpu_pct": {
+      "mean": 77.5,
+      "max": 94.4
+    },
+    "app_cpu_pct_normalized": {
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "rss_mb": {
+      "mean": 516.0,
+      "max": 516.0
+    },
+    "provisional_deployment": false
+  }
+]

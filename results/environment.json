@@ -1,0 +1,40 @@
+{
+  "timestamp_utc": "2026-11-26T18:59:34.856011+00:00",
+  "measurement_conditions": "Idle system, single process, no active inference",
+  "hardware": {
+    "cpu": {
+      "name": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+      "physical_cores": 4,
+      "logical_processors": 8,
+      "max_freq_mhz": 2419.0,
+      "baseline_pct": 30.8
+    },
+    "memory": {
+      "total_gb": 16.95,
+      "available_gb": 1.95,
+      "used_pct": 88.5
+    },
+    "disk": {
+      "total_gb": 509.7,
+      "free_gb": 240.7
+    }
+  },
+  "software": {
+    "python_version": "3.14.7 (tags/v3.14.7:823f032, Aug  5 2026, 10:51:32) [MSC v.1944 64 bit (AMD64)]",
+    "python_executable": "C:\\Users\\nikun\\Desktop\\CLAUDE CODE\\CircuitSentinel Original\\V2\\.venv\\Scripts\\python.exe",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "os": "Windows",
+    "os_release": "11",
+    "os_version": "10.0.26200",
+    "architecture": "64bit",
+    "packages": {
+      "torch": "2.15.0+cpu",
+      "torch_cuda_available": false,
+      "ultralytics": "8.4.220",
+      "openvino": "2026.4.1-22982-e213a147257-releases/2026/4",
+      "opencv": "5.1.0",
+      "numpy": "2.5.4",
+      "psutil": "7.2.2"
+    }
+  }
+}

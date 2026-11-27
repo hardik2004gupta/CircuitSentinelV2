@@ -1,0 +1,5 @@
+profile_id,runtime,input_size,model_latency_mean_ms,model_latency_p95_ms,throughput_fps,system_cpu_mean_pct,app_cpu_normalized_mean_pct,rss_mean_mb,provisional_deployment
+A,pytorch,640,86.5,132.7,11.6,95.2,0.0,411.0,False
+B,openvino,416,40.5,80.1,24.7,84.7,0.0,519.0,True
+C,openvino,320,41.9,61.4,23.9,82.0,0.0,516.0,False
+D,openvino,640,34.6,61.6,28.9,77.5,0.0,516.0,False

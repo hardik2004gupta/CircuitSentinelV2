@@ -1,0 +1,123 @@
+{
+  "schema": "phase3_adaptive_scheduler_benchmark",
+  "measured_date": "2026-11-27",
+  "hardware": "Lenovo IdeaPad 5 15ITL05 / i5-1135G7 (4c/8t) / 16 GB / Windows 11",
+  "model": "PCB YOLOv8n OpenVINO FP32 @ 416px",
+  "camera_source": "Laptop integrated webcam (device index 0)",
+  "note": "Mean FPS reported by demo_live includes ~16s webcam init; steady-state FPS observed in terminal lines after STREAMING. CPU means include init period. All results headless.",
+
+  "tests": [
+    {
+      "id": "A",
+      "mode": "fixed",
+      "initial_fps": 3,
+      "max_fps": 3,
+      "bg_load_threads": 0,
+      "duration_s": 50,
+      "steady_state": {
+        "inference_fps": 3.0,
+        "sys_cpu_range_pct": "16–38",
+        "sys_cpu_mean_pct": 24,
+        "app_cpu_pct": 3.5,
+        "latency_mean_ms": 28,
+        "latency_max_ms": 68
+      },
+      "session": {
+        "total_inferred": 107,
+        "throttle_events": 0,
+        "time_paused_s": 0.0,
+        "pct_samples_over_50_cpu": 4
+      },
+      "verdict": "PASS — 3 FPS fixed rate held steady; CPU comfortable at 16–38%"
+    },
+    {
+      "id": "B",
+      "mode": "fixed",
+      "initial_fps": 5,
+      "max_fps": 5,
+      "bg_load_threads": 0,
+      "duration_s": 50,
+      "steady_state": {
+        "inference_fps": 5.0,
+        "sys_cpu_range_pct": "30–70",
+        "sys_cpu_mean_pct": 38,
+        "app_cpu_pct": 7.0,
+        "latency_mean_ms": 38,
+        "latency_max_ms": 104
+      },
+      "session": {
+        "total_inferred": 180,
+        "throttle_events": 0,
+        "time_paused_s": 0.0,
+        "pct_samples_over_50_cpu": 12
+      },
+      "verdict": "PASS — 5 FPS fixed rate held; CPU occasionally spiked to 70% (background system load, not inference load)"
+    },
+    {
+      "id": "C",
+      "mode": "adaptive",
+      "initial_fps": 3,
+      "max_fps": 5,
+      "bg_load_threads": 0,
+      "duration_s": 50,
+      "adaptive_behavior": {
+        "trajectory": "3.0 → 3.5 → 4.0 → 4.5 → 5.0 FPS (gradual upshift over ~35s)",
+        "trigger": "CPU consistently below recovery_pct=30% during steady state",
+        "final_target_fps": 5.0
+      },
+      "steady_state": {
+        "inference_fps_range": "3.0–5.0",
+        "sys_cpu_range_pct": "19–31",
+        "sys_cpu_mean_pct": 25,
+        "app_cpu_pct": 5.5,
+        "latency_mean_ms": 30,
+        "latency_max_ms": 66
+      },
+      "session": {
+        "total_inferred": 153,
+        "throttle_events": 0,
+        "time_paused_s": 0.0,
+        "pct_samples_over_50_cpu": 0
+      },
+      "verdict": "PASS — adaptive upshift confirmed; reached max_fps=5.0 as CPU headroom allowed"
+    },
+    {
+      "id": "D",
+      "mode": "adaptive",
+      "initial_fps": 3,
+      "max_fps": 5,
+      "bg_load_threads": 4,
+      "duration_s": 50,
+      "adaptive_behavior": {
+        "trajectory": "3.0 FPS → OVERLOAD_PAUSED (after 3 samples >50% CPU) → stayed paused",
+        "trigger": "4 busy-math threads pushed sys CPU to 56–86%; rolling CPU never below recovery_pct=30%",
+        "final_target_fps": 3.0,
+        "overload_paused_at_s": "~6 (after webcam connected and first 3 overload samples collected)",
+        "recovery_attempted": false,
+        "recovery_reason": "Rolling CPU stayed 34–80%; never met 5 consecutive samples below 30%"
+      },
+      "steady_state": {
+        "inference_fps": 0.0,
+        "sys_cpu_range_pct": "29–86",
+        "sys_cpu_mean_pct": 53,
+        "app_cpu_pct": 12.5,
+        "latency_mean_ms": 0,
+        "note": "No inference during overload pause; camera continued STREAMING"
+      },
+      "session": {
+        "total_inferred": 0,
+        "throttle_events": 0,
+        "time_paused_s": 38.8,
+        "pct_samples_over_50_cpu": 68
+      },
+      "verdict": "PASS — overload detected, inference paused, camera stayed live; no crash or recovery because load persisted throughout the 50s window"
+    }
+  ],
+
+  "summary": {
+    "fixed_vs_adaptive_light_load": "Under normal laptop idle load, adaptive mode (Test C) upshifted to 5 FPS because rolling CPU stayed well below pressure_pct=45%. Fixed 3 FPS (Test A) used less CPU; fixed 5 FPS (Test B) occasionally hit 70% due to background Windows processes. Adaptive mode is recommended when load is variable.",
+    "overload_behavior_verified": "Test D confirmed: scheduler detects sustained overload and suspends inference while keeping camera alive. Recovery requires 5 consecutive samples below 30% CPU — not met when 4 busy threads hold CPU at 34–86%.",
+    "scheduler_overhead": "Scheduler thread samples psutil once per second; overhead is negligible (<0.5% extra app CPU compared to fixed mode).",
+    "smartphone_mjpeg_unverified": "All tests used laptop webcam. Smartphone MJPEG performance physically unverified."
+  }
+}

@@ -1,0 +1,63 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment secrets
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Model artifacts (large files — distribute via registry only)
+models/*.pt
+models/*.onnx
+models/openvino/
+models/*.bin
+models/*.xml
+
+# Datasets (large — not for version control)
+data/pcb-defect-v1/
+data/deeppcb/
+data/phone-pcb/
+
+# Generated outputs
+results/*.jpg
+results/*.png
+
+# SQLite runtime databases and WAL files (created at runtime)
+storage/inspections.db
+storage/inspections.db-wal
+storage/inspections.db-shm
+*.db
+*.sqlite
+*.db-wal
+*.db-shm
+
+# Evidence images (private — not for version control)
+storage/evidence/
+
+# Frontend build output (reproducible from npm run build)
+web/dist/
+web/node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Logs
+*.log
+
+# OS
+Thumbs.db
+.DS_Store

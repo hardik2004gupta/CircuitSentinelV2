@@ -1,0 +1,49 @@
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --void: #090A0B;
+  --canvas: #101214;
+  --panel: #15181B;
+  --panel-raised: #1B1E21;
+  --line: #30343A;
+  --line-subtle: #22272D;
+
+  /* Text */
+  --text: #F2F3F4;
+  --muted: #A0A6AD;
+  --dim: #60666D;
+
+  /* Semantic */
+  --accent: #E85B35;
+  --accent-dim: rgba(232, 91, 53, 0.15);
+  --defect: #FF5B60;
+  --defect-dim: rgba(255, 91, 96, 0.12);
+  --review: #F4B85C;
+  --review-dim: rgba(244, 184, 92, 0.12);
+  --healthy: #61D6A0;
+  --healthy-dim: rgba(97, 214, 160, 0.12);
+  --offline: #9CA3AF;
+
+  /* Layout */
+  --radius: 8px;
+  --radius-sm: 4px;
+  --space: 8px;
+
+  /* Nav */
+  --nav-width: 64px;
+  --topbar-h: 52px;
+  --toolbar-h: 44px;
+  --telemetry-h: 108px;
+  --footer-h: 32px;
+  --right-panel-w: 320px;
+
+  /* Typography */
+  --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Cascadia Code', ui-monospace, monospace;
+
+  /* Transitions */
+  --tx: 150ms ease;
+  --tx-fast: 100ms ease;
+}

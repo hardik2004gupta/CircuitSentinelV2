@@ -1,0 +1,31 @@
+{
+  "note": "Phase 4 reliability benchmark — run with: python -m scripts.demo_live --source 0 --fps 3 --mode adaptive --max-fps 5 --enable-quality --confirm-framing --headless --duration 45",
+  "tests": {
+    "A_baseline_no_quality": {
+      "description": "Fixed 5 FPS, no quality gate (Phase 3 baseline). Reference from adaptive_scheduler_benchmark.json.",
+      "measured": {
+        "inference_fps_mean": 5.0,
+        "sys_cpu_mean_pct": 38.0,
+        "inference_latency_mean_ms": 38.0,
+        "total_quality_rejected": 0,
+        "quality_ms_mean": 0.0,
+        "temporal_ms_mean": 0.0
+      }
+    },
+    "B_with_quality_temporal": {
+      "description": "Fixed 5 FPS with quality gate + temporal tracker enabled. Run when camera available.",
+      "status": "PENDING — requires live camera",
+      "command": "python -m scripts.demo_live --source 0 --fps 5 --mode fixed --enable-quality --confirm-framing --headless --duration 45"
+    },
+    "C_quality_rejection": {
+      "description": "Fixed 5 FPS with quality gate enabled, camera deliberately obscured to trigger RECAPTURE_REQUIRED.",
+      "status": "PENDING — requires live camera",
+      "command": "python -m scripts.demo_live --source 0 --fps 5 --mode fixed --enable-quality --headless --duration 30"
+    }
+  },
+  "overhead_budget": {
+    "quality_assessment_target_ms": "<5ms per frame (thumbnail ~320px)",
+    "temporal_tracking_target_ms": "<2ms per frame (3-frame history, IoU loop)",
+    "total_phase4_overhead_target_ms": "<7ms per frame above Phase 3 baseline"
+  }
+}

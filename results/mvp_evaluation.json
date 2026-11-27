@@ -1,0 +1,299 @@
+{
+  "schema": "phase9_mvp_evaluation",
+  "evaluation_date": "2026-11-27",
+  "evaluator": "Circuit Sentinal V2 Phase 9",
+  "note": "All measurements are preliminary MVP benchmarks. Short durations and synthetic frames used where noted. Results labeled PRELIMINARY must be reproduced under full Phase 10 endurance conditions before scientific reporting.",
+
+  "hardware": {
+    "machine": "Lenovo IdeaPad 5 15ITL05",
+    "cpu": "Intel Core i5-1135G7 (4c/8t, Tiger Lake, max 2419 MHz)",
+    "ram_gb": 16.95,
+    "os": "Windows 11 10.0.26200",
+    "baseline_sys_cpu_pct": 22.7,
+    "source": "results/environment.json + live measurement 2026-11-27"
+  },
+
+  "software": {
+    "python": "3.14.7",
+    "torch": "2.15.0+cpu",
+    "ultralytics": "8.4.220",
+    "openvino": "2026.4.1",
+    "opencv": "5.1.0",
+    "psutil": "7.2.2",
+    "fastapi_uvicorn": "single worker",
+    "node_npm": "frontend build only",
+    "react_vite": "React 19 + Vite 8.4"
+  },
+
+  "model": {
+    "checkpoint": "models/best.pt",
+    "checkpoint_sha256": "4cd8dba8c49c24d3661b7b2ffde0ea30c050a79a7be42a29da4284bc4cf5952a",
+    "architecture": "YOLOv8n",
+    "parameters": 3012018,
+    "classes": ["open_circuit", "short", "mouse_bite", "spur", "spurious_copper", "missing_hole"],
+    "export": "models/best_openvino_model",
+    "export_xml_sha256": "231367901cc0cac63297b861eeaaee7b0386b4787eefa2098995879410ec5f79",
+    "runtime": "OpenVINO FP32 CPU",
+    "input_size": 416,
+    "inference_threads": 2,
+    "note": "PCB-trained checkpoint recovered from prior CircuitSentinel project. Accuracy on external PCB datasets is UNVERIFIED (no ground-truth annotations available)."
+  },
+
+  "deployment_profile": {
+    "initial_inference_fps": 3,
+    "max_inference_fps": 5,
+    "scheduling_mode": "adaptive",
+    "cpu_target_pct": 50,
+    "preview_target_fps": 10,
+    "quality_gate": "enabled",
+    "roi_normalized": [0.15, 0.15, 0.85, 0.85],
+    "temporal_window": 3,
+    "confirm_n": 2,
+    "reporting_conf": 0.30
+  },
+
+  "experiments": {
+
+    "E1_model_verification": {
+      "status": "COMPLETED",
+      "description": "Model checkpoint integrity, class mapping, OpenVINO deployment, inference validation.",
+      "source": "results/model_benchmark.json + results/dummy_pcb_prediction.json + results/environment.json",
+      "findings": {
+        "checkpoint_sha256_verified": true,
+        "openvino_export_sha256_verified": true,
+        "class_mapping_correct": true,
+        "inference_produces_valid_output": true,
+        "deployed_profile": "Profile B: OpenVINO FP32 @ 416px",
+        "headless_latency_ms": {
+          "mean": 40.5,
+          "p95": 80.1,
+          "note": "Unrestricted throughput benchmark (no pacing). Operating paced latency at 3-5 FPS target is 28-38ms mean (from live_mvp_benchmark.json)."
+        },
+        "model_load_ms": 1632.5
+      },
+      "limitation": "Historical accuracy figures from original project UNVERIFIED. No PCB ground-truth annotations available for mAP/recall evaluation."
+    },
+
+    "E2_cross_dataset": {
+      "status": "DEFERRED",
+      "description": "Cross-dataset evaluation on DeepPCB, PCB-Defect V1, or PHONE-PCB captures.",
+      "reason": "No compatible annotated PCB evaluation dataset was available on the target machine. DeepPCB download requires setup time beyond MVP scope (§25 prohibits unnecessary large dataset downloads). mAP, precision, recall, F1 are NOT reported.",
+      "accuracy_metrics": null,
+      "note": "DEFERRED — required for Gate D (scientific accuracy evaluation). Not blocking MVP demonstration."
+    },
+
+    "E3_optical_quality_verification": {
+      "status": "PRELIMINARY",
+      "description": "Quality gate heuristics verified on synthetic frames. Physical camera capture conditions pending.",
+      "source": "results/phase9_qual_temp.json (measured 2026-11-27)",
+      "measurement_conditions": "Synthetic 480x640 BGR frames, 30 warmup+measure runs per condition",
+      "quality_gate_latency_ms": {
+        "normal_frame": {"mean": 1.251, "p95": 1.729, "result": "PASS (acceptable)"},
+        "dark_frame": {"mean": 0.813, "p95": 0.898, "result": "REJECTED (TOO_DARK)", "brightness": 9.5},
+        "uniform_frame_blur": {"mean": 0.827, "p95": 1.05, "result": "REJECTED (BLURRY)", "blur_score": 0.0}
+      },
+      "within_target_ms_5": true,
+      "flags_verified": ["TOO_DARK", "BLURRY"],
+      "limitation": "Physical camera conditions (low illumination, strong reflection, unconfirmed framing) require live camera to verify. Synthetic frames used here are not physically representative. Glare flag not triggered by synthetic data."
+    },
+
+    "E4_resolution_roi": {
+      "status": "PRELIMINARY",
+      "description": "Resolution profile comparison reused from Phase 1. ROI vs full-frame not separately measured.",
+      "source": "results/model_benchmark.json",
+      "profiles": {
+        "pytorch_640": {"mean_ms": 86.5, "p95_ms": 132.7, "deployed": false},
+        "openvino_416": {"mean_ms": 40.5, "p95_ms": 80.1, "deployed": true},
+        "openvino_320": {"mean_ms": 41.9, "p95_ms": 61.4, "deployed": false},
+        "openvino_640": {"mean_ms": 34.6, "p95_ms": 61.6, "deployed": false}
+      },
+      "roi_vs_fullframe": "NOT SEPARATELY MEASURED — full-frame is used as baseline, ROI crop reduces input pixels and may reduce latency for large frames",
+      "deployed_profile": "OpenVINO FP32 @ 416px (Profile B)",
+      "limitation": "Latency at 416px and 320px are similar; deployed profile chosen for defect-recall, not speed alone. Without ground truth, relative recall cannot be claimed."
+    },
+
+    "E5_confidence_calibration": {
+      "status": "DEFERRED",
+      "description": "Temperature scaling, Platt scaling, isotonic regression.",
+      "reason": "No labelled calibration or held-out evaluation data available. Calibration fitting requires validated annotations. Deferred per Phase 9 §12.",
+      "calibrated_confidence": null,
+      "ece": null,
+      "brier_score": null,
+      "note": "Research Lab must display: CONFIDENCE CALIBRATION — NOT EVALUATED"
+    },
+
+    "E6_temporal_consistency": {
+      "status": "COMPLETED (functional verification)",
+      "description": "Temporal 2-of-3 confirmation mechanism verified via deterministic unit tests and latency benchmark.",
+      "source": "results/phase9_qual_temp.json + tests/test_reliability.py",
+      "latency_ms": {
+        "no_detections": {"mean": 0.2379, "p95": 0.3241},
+        "with_detections": {"mean": 0.2432, "p95": 0.3281}
+      },
+      "within_target_ms_2": true,
+      "behavioral_verification": {
+        "single_observation_not_confirmed": true,
+        "two_consecutive_observations_confirmed": true,
+        "reset_clears_history": true,
+        "unit_tests_pass": "41/41 reliability tests (from 215 total)"
+      },
+      "limitation": "Functional verification only — no annotated PCB video for quantitative single-frame vs temporal accuracy comparison. Classification as PRELIMINARY pending Phase 10 endurance test."
+    },
+
+    "E7_scheduling_comparison": {
+      "status": "COMPLETED (preliminary)",
+      "description": "Fixed vs adaptive CPU scheduling compared. 4 configurations measured.",
+      "source": "results/adaptive_scheduler_benchmark.json (measured 2026-11-27)",
+      "camera_source": "Laptop integrated webcam (device 0)",
+      "duration_s": 50,
+      "configurations": {
+        "A_fixed_3fps": {
+          "inference_fps": 3.0,
+          "sys_cpu_mean_pct": 24,
+          "app_cpu_pct": 3.5,
+          "latency_mean_ms": 28,
+          "pct_over_50_cpu": 4,
+          "within_budget": true
+        },
+        "B_fixed_5fps": {
+          "inference_fps": 5.0,
+          "sys_cpu_mean_pct": 38,
+          "app_cpu_pct": 7.0,
+          "latency_mean_ms": 38,
+          "pct_over_50_cpu": 12,
+          "within_budget": true
+        },
+        "C_adaptive_3_5fps": {
+          "inference_fps_range": "3.0–5.0",
+          "sys_cpu_mean_pct": 25,
+          "app_cpu_pct": 5.5,
+          "latency_mean_ms": 30,
+          "pct_over_50_cpu": 0,
+          "trajectory": "Gradual upshift 3→5 FPS over ~35s as CPU stayed below 30%",
+          "within_budget": true
+        },
+        "D_adaptive_overload": {
+          "inference_fps": 0.0,
+          "bg_load_threads": 4,
+          "sys_cpu_mean_pct": 53,
+          "overload_pause_s": 38.8,
+          "pct_over_50_cpu": 68,
+          "recovery": "No recovery — load persisted throughout 50s window",
+          "camera_continued": true,
+          "conclusion": "Overload detection and inference suspension verified"
+        }
+      },
+      "summary": "Adaptive mode recommended for variable-load environments. Under light load it upshifts to max_fps automatically. Overload protection works correctly.",
+      "limitation": "All tests headless (no FastAPI/frontend). Smartphone MJPEG unverified. CPU measurements include ~16s webcam init dilution."
+    },
+
+    "E8_quality_gate_comparison": {
+      "status": "COMPLETED (synthetic conditions)",
+      "description": "Quality gate overhead measured; rejection behavior verified.",
+      "source": "results/phase9_qual_temp.json (measured 2026-11-27)",
+      "overhead": {
+        "quality_latency_ms": {"mean": 0.96, "p95": 1.4, "note": "Average across 3 frame types"},
+        "temporal_latency_ms": {"mean": 0.24, "p95": 0.33},
+        "total_overhead_ms": {"mean": 1.2, "note": "Quality + temporal on top of inference baseline"},
+        "within_target_7ms": true
+      },
+      "rejection_verified": {
+        "dark_frame_rejected": true,
+        "blurry_frame_rejected": true,
+        "rejected_frames_skip_inference": true,
+        "note": "Quality assessment runs first; rejected frames do not reach PCBDetector.predict()"
+      },
+      "saved_inference_calls": "Quality-rejected frames avoid one ~40ms inference call each",
+      "limitation": "Physical camera degraded conditions (glare, reflections) not tested. Camera-based A/B comparison pending live camera session."
+    },
+
+    "E9_complete_application_performance": {
+      "status": "PARTIAL (Config A and B measured; Config C/D pending live camera + frontend session)",
+      "description": "Complete application resource consumption.",
+      "config_A_headless": {
+        "source": "results/live_mvp_benchmark.json (Phase 2, webcam, 2026-11-27)",
+        "inference_fps": 3.0,
+        "sys_cpu_mean_pct": 24,
+        "app_cpu_pct": 5.0,
+        "rss_mb": 625,
+        "latency_mean_ms": 32,
+        "within_50pct_budget": true
+      },
+      "config_B_fastapi_idle": {
+        "source": "Live measurement 2026-11-27 (backend running, model loaded, no camera)",
+        "note": "FastAPI backend with OpenVINO model loaded, no active inference",
+        "backend_rss_mb": 471.5,
+        "backend_cpu_pct_idle": 0.8,
+        "sys_cpu_idle_pct": 22.7,
+        "endpoints_verified": ["GET /health", "GET /status/live", "GET /sessions", "GET /system/storage", "GET /research/runs"],
+        "within_50pct_budget": true
+      },
+      "config_C_with_frontend": {
+        "status": "PENDING — requires live camera + browser session measurement",
+        "frontend_build": "Production build: 325.89 kB JS (clean, 953ms)",
+        "typescript_errors": 0,
+        "browser_cpu": null,
+        "note": "Browser resource attribution unreliable from automated tooling. Reports as UNAVAILABLE per Phase 9 §16."
+      },
+      "config_D_with_evidence": {
+        "source": "results/persistence_benchmark.json",
+        "db_init_ms": 11.57,
+        "evidence_write_ms_per_save": 4.03,
+        "inference_path_blocked_ms": 0,
+        "writer_queue_bounded": true
+      },
+      "receipt_to_result_target_ms": 500,
+      "receipt_to_result_actual_ms": "~32ms (inference only, Phase 2 webcam); full pipeline ~33-34ms",
+      "within_latency_target": true
+    }
+  },
+
+  "automated_testing": {
+    "backend_tests": {
+      "total": 215,
+      "passed": 215,
+      "failed": 0,
+      "duration_s": 20.25,
+      "run_date": "2026-11-27"
+    },
+    "frontend": {
+      "typescript_check": "0 errors",
+      "production_build": "PASS — 325.89 kB JS, 953ms",
+      "run_date": "2026-11-27"
+    }
+  },
+
+  "integration_verification": {
+    "backend_health": "OK — model loaded, DB connected",
+    "session_history": "OK — 5 previous test sessions recoverable",
+    "research_runs_api": "OK — 8 results files returned",
+    "storage_api": "OK — 53KB DB, 0 evidence files",
+    "live_status_unavailable": "OK — UNAVAILABLE with no camera connected (correct)",
+    "websocket_path": "ws://127.0.0.1:8000/api/v1/ws/live (direct, bypass Vite proxy)",
+    "frontend_routes": "All 4 secondary routes implemented (History, SessionDetail, Lab, System)",
+    "camera_to_report_flow": "UNVERIFIED — requires live camera session in browser"
+  },
+
+  "limitations": [
+    "No PCB ground-truth annotation dataset available — mAP, precision, recall, F1 NOT evaluated",
+    "Camera-to-report end-to-end browser workflow not verified (requires live camera + browser interaction)",
+    "Smartphone MJPEG stream not physically tested (all Phase 2/3 tests used laptop webcam)",
+    "Browser CPU measurement unavailable (not reliably attributable via psutil)",
+    "Confidence calibration deferred (no labelled calibration data)",
+    "30-minute endurance test deferred to Phase 10",
+    "Physical camera-based quality conditions (glare, reflections) not tested",
+    "Single-frame vs temporal accuracy comparison requires annotated video",
+    "E9 Config C (frontend active) and Config D (evidence saving) require live browser session",
+    "All scheduling benchmarks used laptop webcam; smartphone latency profile may differ"
+  ],
+
+  "references": {
+    "environment": "results/environment.json",
+    "model_benchmark": "results/model_benchmark.json",
+    "live_mvp": "results/live_mvp_benchmark.json",
+    "scheduling": "results/adaptive_scheduler_benchmark.json",
+    "reliability": "results/reliability_mvp_benchmark.json",
+    "persistence": "results/persistence_benchmark.json",
+    "phase9_quality_temporal": "results/phase9_qual_temp.json"
+  }
+}

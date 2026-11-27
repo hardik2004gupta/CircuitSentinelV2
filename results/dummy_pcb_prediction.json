@@ -1,0 +1,15 @@
+{
+  "image": "data\\samples\\dummy_pcb.jpg",
+  "image_width": 640,
+  "image_height": 480,
+  "model": "best",
+  "runtime": "openvino",
+  "input_size": 416,
+  "detections": [],
+  "timing_ms": {
+    "preprocess": 0.0,
+    "model": 32.57,
+    "postprocess": 0.01,
+    "total": 32.58
+  }
+}

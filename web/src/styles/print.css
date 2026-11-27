@@ -1,0 +1,84 @@
+/* Print / PDF styles — triggered by window.print() from session detail */
+
+@media print {
+  /* Hide non-report UI */
+  nav, .sidebar, footer, .page-toolbar,
+  .btn, button, .drawer-overlay,
+  .topbar, .telemetry-strip { display: none !important; }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  .print-report {
+    display: block !important;
+    padding: 0;
+    max-width: none;
+  }
+
+  .print-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #000;
+  }
+
+  .print-title {
+    font-size: 18pt;
+    font-weight: 700;
+    margin: 0;
+  }
+
+  .print-meta {
+    font-size: 9pt;
+    color: #555;
+    text-align: right;
+  }
+
+  .print-section-title {
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 4px;
+    margin: 20px 0 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+  }
+
+  th {
+    background: #f0f0f0;
+    padding: 4px 8px;
+    text-align: left;
+    font-weight: 600;
+  }
+
+  td {
+    padding: 4px 8px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .print-disclaimer {
+    margin-top: 32px;
+    padding: 8px;
+    border: 1px solid #ccc;
+    font-size: 8pt;
+    color: #555;
+  }
+
+  /* Page break control */
+  .page-break { page-break-after: always; }
+  .no-break { page-break-inside: avoid; }
+}
+
+/* Screen version of print report (hidden by default) */
+.print-report { display: none; }

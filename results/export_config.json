@@ -1,0 +1,12 @@
+{
+  "source_pt": "models\\best.pt",
+  "source_hash": "4cd8dba8c49c24d3661b7b2ffde0ea30c050a79a7be42a29da4284bc4cf5952a",
+  "output_dir": "models\\openvino",
+  "input_size": 416,
+  "batch": 1,
+  "dynamic": false,
+  "precision": "FP32",
+  "xml_file": "models\\openvino\\best.xml",
+  "xml_hash": "231367901cc0cac63297b861eeaaee7b0386b4787eefa2098995879410ec5f79",
+  "bin_hash": "754a572ba9a808a35c9d4d43dfe45c41126bb19674cd26d7f26b3e11c272093c"
+}

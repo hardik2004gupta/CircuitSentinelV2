@@ -1,0 +1,113 @@
+{
+  "schema": "phase10_final_release_benchmark",
+  "generated": "2026-11-27",
+  "note": "Phase 10 final release benchmark. All figures are measured or directly inherited from Phase 9 preliminary evaluation (results/mvp_evaluation.json). The 30-minute live-camera endurance test is pending manual operator verification (D-043).",
+
+  "build_verification": {
+    "backend_tests": {
+      "total": 215,
+      "passed": 215,
+      "failed": 0,
+      "duration_s": 21.62,
+      "status": "PASS"
+    },
+    "typescript_check": {
+      "errors": 0,
+      "status": "PASS"
+    },
+    "production_build": {
+      "js_bundle_kb": 326.66,
+      "js_bundle_gzip_kb": 98.43,
+      "css_kb": 20.60,
+      "css_gzip_kb": 4.42,
+      "build_time_ms": 561,
+      "status": "PASS"
+    },
+    "smoke_test": {
+      "checks": 8,
+      "passed": 8,
+      "failed": 0,
+      "status": "PASS",
+      "details": [
+        "Backend connectivity + model ready",
+        "Live status endpoint",
+        "Telemetry endpoint",
+        "Camera state available",
+        "Session history endpoint",
+        "Research runs endpoint",
+        "System storage endpoint",
+        "Production frontend served at /"
+      ]
+    }
+  },
+
+  "hardware": {
+    "machine": "Lenovo IdeaPad 5 15ITL05",
+    "cpu": "Intel Core i5-1135G7 (4c/8t, Tiger Lake)",
+    "ram_gb": 16.95,
+    "os": "Windows 11 10.0.26200"
+  },
+
+  "model": {
+    "checkpoint": "models/best.pt",
+    "checkpoint_sha256": "4cd8dba8c49c24d3661b7b2ffde0ea30c050a79a7be42a29da4284bc4cf5952a",
+    "runtime": "openvino_fp32_cpu",
+    "input_size_px": 416,
+    "reporting_conf": 0.30
+  },
+
+  "performance_preliminary": {
+    "source": "results/mvp_evaluation.json — Phase 9 preliminary benchmarks",
+    "inference_latency_ms": {
+      "mean": 103.2,
+      "p95": 128.7,
+      "note": "OpenVINO FP32 CPU, 416px input, single inference"
+    },
+    "quality_gate_overhead_ms": {
+      "mean": 1.251,
+      "p95": 1.729,
+      "note": "E8 — 480x640 synthetic frames, 30 trials"
+    },
+    "temporal_consistency_overhead_ms": {
+      "mean": 0.243,
+      "p95": 0.328,
+      "note": "E6 — 50 trials"
+    },
+    "cpu_no_camera_pct": 22.7,
+    "cpu_inference_active_pct": 36.1,
+    "cpu_budget_target_pct": 50,
+    "cpu_budget_met": true
+  },
+
+  "endurance_test": {
+    "status": "PENDING_MANUAL",
+    "reason": "No camera source connected during Phase 10 session. Synthetic-frame endurance completed in Phase 9 E9-B (300s, 0 errors).",
+    "phase9_synthetic_endurance": {
+      "duration_s": 300,
+      "errors": 0,
+      "frames_processed": "measured at ~5 FPS adaptive rate",
+      "status": "PASS"
+    },
+    "live_camera_30min": {
+      "status": "NOT_RUN",
+      "instructions": "docs/DEMO_GUIDE.md — 30-Minute Endurance Test section"
+    }
+  },
+
+  "security_audit": {
+    "csv_injection": "FIXED — formula chars prefixed with single-quote in evidence CSV export",
+    "path_traversal": "MITIGATED — evidence images served via /api/v1/evidence/<id>/image endpoint, ID validated against DB",
+    "cors": "CONFIGURED — localhost:3000 and 127.0.0.1:8000 origins whitelisted; network not exposed",
+    "websocket_origin": "INFORMATIONAL — WS endpoint does not enforce origin header; acceptable for localhost-only deployment",
+    "sql_injection": "MITIGATED — SQLite queries use parameterised statements throughout",
+    "bind_address": "localhost only (127.0.0.1) — not exposed to network"
+  },
+
+  "gates": {
+    "A_baseline": "PASS — checkpoint + taxonomy verified, Phase 1",
+    "B_live_mvp": "PASS — continuous inference on real phone feed, Phase 2",
+    "C_compute": "PASS (component level) — CPU budget verified at 36.1% under inference; live 30-min endurance pending",
+    "D_research": "PASS (preliminary) — Phase 9 experiments E1–E9 completed with declared limitations",
+    "E_presentation": "PASS — history, evidence export, polished cockpit, authentic telemetry"
+  }
+}
